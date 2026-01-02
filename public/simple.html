@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YUANUAME - Version Simplifiée</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: #FAF8F5;
+            min-height: 100vh;
+        }
+        
+        /* Header - Fixed */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 70px;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 30px;
+            z-index: 1000;
+        }
+        
+        header.scrolled {
+            background: white;
+        }
+        
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: white;
+            text-decoration: none;
+            font-weight: 700;
+            letter-spacing: 1px;
+            min-width: 200px;
+        }
+        
+        header.scrolled .logo {
+            color: #1A1A1A;
+        }
+        
+        /* Auth Button */
+        .auth-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.2rem;
+            color: white;
+            padding: 10px;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+        
+        .auth-btn:hover {
+            background: rgba(140, 115, 85, 0.3);
+            transform: scale(1.1);
+        }
+        
+        .user-avatar {
+            width: 35px;
+            height: 35px;
+            background: #8C7355;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+        
+        /* User Menu - Hidden by default */
+        .user-menu {
+            display: none;
+            position: fixed;
+            top: 80px;
+            right: 30px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            padding: 10px 0;
+            min-width: 200px;
+            z-index: 1001;
+        }
+        
+        .user-menu-item {
+            padding: 12px 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: background 0.2s;
+        }
+        
+        .user-menu-item:hover {
+            background: #f0f0f0;
+        }
+        
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            padding-top: 70px;
+            text-align: center;
+        }
+        
+        .hero-content {
+            color: white;
+            max-width: 800px;
+        }
+        
+        .hero-content h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+        
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+        
+        .hero-image {
+            margin: 40px auto;
+            max-width: 500px;
+        }
+        
+        .hero-image img {
+            width: 100%;
+            height: auto;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(140, 115, 85, 0.3);
+        }
+        
+        .price {
+            font-size: 2rem;
+            color: #8C7355;
+            font-weight: bold;
+            margin: 20px 0 10px 0;
+        }
+        
+        .btn {
+            background: #8C7355;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 6px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.2s;
+            margin: 10px;
+        }
+        
+        .btn:hover {
+            background: #6B5A45;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(140, 115, 85, 0.3);
+        }
+        
+        /* Showcase Section */
+        .showcase {
+            padding: 100px 30px;
+            text-align: center;
+            background: #FAF8F5;
+        }
+        
+        .showcase h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: #1A1A1A;
+            margin-bottom: 15px;
+        }
+        
+        .showcase p {
+            color: #5A5A5A;
+            font-size: 1.1rem;
+            margin-bottom: 40px;
+        }
+        
+        .showcase-product {
+            display: flex;
+            gap: 60px;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 50px;
+        }
+        
+        .showcase-image {
+            flex: 1;
+            max-width: 500px;
+        }
+        
+        .showcase-image img {
+            width: 100%;
+            height: auto;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .showcase-info {
+            flex: 1;
+            text-align: left;
+        }
+        
+        .showcase-info h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: #1A1A1A;
+            margin-bottom: 15px;
+        }
+        
+        .showcase-info p {
+            color: #5A5A5A;
+            line-height: 1.8;
+            margin-bottom: 30px;
+            font-size: 1rem;
+        }
+        
+        .old-price {
+            text-decoration: line-through;
+            color: #999;
+            font-size: 1.5rem;
+            margin-right: 15px;
+        }
+        
+        /* Gallery */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 50px;
+        }
+        
+        .gallery img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s;
+            cursor: pointer;
+        }
+        
+        .gallery img:hover {
+            transform: scale(1.05);
+        }
+        
+        /* Footer */
+        footer {
+            background: white;
+            padding: 40px 30px;
+            text-align: center;
+            margin-top: 60px;
+        }
+        
+        footer h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: #8C7355;
+            margin-bottom: 10px;
+        }
+        
+        footer p {
+            color: #5A5A5A;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header id="header">
+        <a href="#" class="logo">YUANUAME</a>
+        <button id="auth-btn" class="auth-btn">
+            <i class="fas fa-user"></i>
+        </button>
+    </header>
+
+    <!-- User Menu (Hidden by default) -->
+    <div id="user-menu" class="user-menu">
+        <div class="user-menu-item" onclick="showProfile()">
+            <i class="fas fa-user-circle"></i>
+            <span>Mon Profil</span>
+        </div>
+        <div class="user-menu-item" onclick="doLogout()">
+            <i class="fas fa-sign-out-alt"></i>
+            <span>Déconnexion</span>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Bracelet Acier Premium</h1>
+            <p>L'élégance mat rencontre le design minimaliste. Découvrez notre création exclusive.</p>
+            
+            <div class="hero-image">
+                <img src="images/bracelet-main.jpg" alt="Bracelet Acier Premium" />
+            </div>
+            
+            <div class="price">
+                179 DH
+            </div>
+            
+            <a href="#showcase" class="btn">Découvrir</a>
+        </div>
+    </section>
+
+    <!-- Showcase Section -->
+    <section class="showcase" id="showcase">
+        <h2>Notre Création Exclusive</h2>
+        <p>Un bracelet qui allie design minimaliste et qualité exceptionnelle</p>
+        
+        <div class="showcase-product">
+            <div class="showcase-image">
+                <img src="images/bracelet-main.jpg" alt="Bracelet Acier Premium" />
+            </div>
+            <div class="showcase-info">
+                <h3>Bracelet Acier Premium</h3>
+                <p>
+                    Découvrez notre bracelet en acier inoxydable 316L, conçu pour ceux qui apprécient l'élégance discrète et la qualité supérieure. 
+                    Chaque détail a été pensé pour offrir un confort optimal et une durabilité à toute épreuve.
+                    <br /><br />
+                    Caractéristiques :
+                    <br />• Acier inoxydable 316L de qualité chirurgicale
+                    <br />• Finition mat premium anti-traces
+                    <br />• Ajustable pour poignets de 16 à 22 cm
+                    <br />• Résistant à l'eau (5 ATM)
+                    <br />• Garantie fabricant de 2 ans
+                </p>
+                <div>
+                    <span class="old-price">199 DH</span>
+                    <span style="font-size: 2rem; color: #2E7D32; font-weight: bold;">179 DH</span>
+                </div>
+            </div>
+        </div>
+        
+        <h2 style="margin-top: 60px;">Galerie Exclusive</h2>
+        <p>Découvrez notre bracelet sous différents angles et environnements</p>
+        
+        <div class="gallery">
+            <img src="images/bracelet-gallery-1.jpg" alt="Vue 1" />
+            <img src="images/bracelet-gallery-2.jpg" alt="Vue 2" />
+            <img src="images/bracelet-gallery-3.jpg" alt="Vue 3" />
+            <img src="images/bracelet-gallery-4.jpg" alt="Vue 4" />
+            <img src="images/bracelet-gallery-5.jpg" alt="Vue 5" />
+            <img src="images/bracelet-gallery-6.jpg" alt="Vue 6" />
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <h4>YUANUAME</h4>
+        <p>Créateur d'accessoires premium qui allient design minimaliste et qualité exceptionnelle.</p>
+        <p style="margin-top: 20px;">
+            Casablanca, Maroc
+        </p>
+    </footer>
+
+    <!-- Auth Modals -->
+    <div id="login-modal" style="display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background: white; padding: 40px; border-radius: 12px; z-index: 2000; min-width: 400px; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);">
+        <h2 style="font-family: 'Playfair Display', serif; color: #1A1A1A; margin-bottom: 10px;">Connexion</h2>
+        <p style="color: #5A5A5A; margin-bottom: 20px;">Connectez-vous pour accéder à votre historique de commandes</p>
+        
+        <form id="login-form" style="display: flex; flex-direction: column; gap: 15px;">
+            <div>
+                <label style="display: block; margin-bottom: 5px; color: #5A5A5A; font-weight: 500;">Email</label>
+                <input type="email" id="login-email" required placeholder="Email" style="width: 100%; padding: 12px; border: 2px solid #E0E0E0; border-radius: 6px; font-size: 1rem;" />
+            </div>
+            <div>
+                <label style="display: block; margin-bottom: 5px; color: #5A5A5A; font-weight: 500;">Mot de passe</label>
+                <input type="password" id="login-password" required placeholder="••••" style="width: 100%; padding: 12px; border: 2px solid #E0E0E0; border-radius: 6px; font-size: 1rem;" />
+            </div>
+            <div id="login-error" style="color: #C62828; font-size: 0.9rem; padding: 10px; background: #F8D7DA; border-radius: 6px; display: none;"></div>
+            <button type="submit" style="background: #8C7355; color: white; border: none; padding: 15px 40px; border-radius: 6px; font-size: 1rem; font-weight: 600; cursor: pointer; width: 100%;">Se connecter</button>
+        </form>
+    </div>
+
+    <div id="register-modal" style="display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background: white; padding: 40px; border-radius: 12px; z-index: 2000; min-width: 400px; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);">
+        <h2 style="font-family: 'Playfair Display', serif; color: #1A1A1A; margin-bottom: 10px;">Créer un compte</h2>
+        <p style="color: #5A5A5A; margin-bottom: 20px;">Rejoignez-nous et profitez d'avantages exclusifs !</p>
+        
+        <form id="register-form" style="display: flex; flex-direction: column; gap: 15px;">
+            <div>
+                <label style="display: block; margin-bottom: 5px; color: #5A5A5A; font-weight: 500;">Nom complet</label>
+                <input type="text" id="register-name" required placeholder="Votre nom" style="width: 100%; padding: 12px; border: 2px solid #E0E0E0; border-radius: 6px; font-size: 1rem;" />
+            </div>
+            <div>
+                <label style="display: block; margin-bottom: 5px; color: #5A5A5A; font-weight: 500;">Email</label>
+                <input type="email" id="register-email" required placeholder="Email" style="width: 100%; padding: 12px; border: 2px solid #E0E0E0; border-radius: 6px; font-size: 1rem;" />
+            </div>
+            <div>
+                <label style="display: block; margin-bottom: 5px; color: #5A5A5A; font-weight: 500;">Mot de passe</label>
+                <input type="password" id="register-password" required placeholder="Min 6 caractères" style="width: 100%; padding: 12px; border: 2px solid #E0E0E0; border-radius: 6px; font-size: 1rem;" />
+            </div>
+            <div>
+                <label style="display: block; margin-bottom: 5px; color: #5A5A5A; font-weight: 500;">Confirmer le mot de passe</label>
+                <input type="password" id="register-confirm-password" required placeholder="Même mot de passe" style="width: 100%; padding: 12px; border: 2px solid #E0E0E0; border-radius: 6px; font-size: 1rem;" />
+            </div>
+            <div id="register-error" style="color: #C62828; font-size: 0.9rem; padding: 10px; background: #F8D7DA; border-radius: 6px; display: none;"></div>
+            <button type="submit" style="background: #8C7355; color: white; border: none; padding: 15px 40px; border-radius: 6px; font-size: 1rem; font-weight: 600; cursor: pointer; width: 100%;">Créer mon compte</button>
+        </form>
+        <p style="margin-top: 20px; text-align: center;">
+            Déjà un compte ? <span style="color: #8C7355; font-weight: 500; cursor: pointer;" onclick="switchToLogin()">Se connecter</span>
+        </p>
+    </div>
+
+    <!-- Overlay -->
+    <div id="overlay" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.5); z-index: 1999;"></div>
+
+    <script>
+        var currentUser = null;
+        var authButton = document.getElementById('auth-btn');
+        var userMenu = document.getElementById('user-menu');
+        
+        console.log('=== PAGE LOADED ===');
+        
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            var header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+        
+        // Auth button click
+        authButton.addEventListener('click', function() {
+            console.log('Auth button clicked');
+            
+            if (currentUser) {
+                // Show user menu
+                userMenu.style.display = 'block';
+            } else {
+                // Show login modal
+                document.getElementById('login-modal').style.display = 'block';
+                document.getElementById('overlay').style.display = 'block';
+                document.body.style.overflow = 'hidden';
+            }
+        });
+        
+        // Close modals
+        document.getElementById('overlay').addEventListener('click', function() {
+            document.getElementById('login-modal').style.display = 'none';
+            document.getElementById('register-modal').style.display = 'none';
+            userMenu.style.display = 'none';
+            this.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        });
+        
+        // Login form
+        document.getElementById('login-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            var email = document.getElementById('login-email').value;
+            var password = document.getElementById('login-password').value;
+            var errorElement = document.getElementById('login-error');
+            
+            fetch('/api/auth/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email, password })
+            })
+            .then(function(res) { return res.json(); })
+            .then(function(data) {
+                if (data.error) {
+                    errorElement.textContent = data.error;
+                    errorElement.style.display = 'block';
+                } else {
+                    alert('Connexion réussie !');
+                    location.reload();
+                }
+            })
+            .catch(function(err) {
+                console.error(err);
+                errorElement.textContent = 'Erreur de connexion';
+                errorElement.style.display = 'block';
+            });
+        });
+        
+        // Register form
+        document.getElementById('register-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            var name = document.getElementById('register-name').value;
+            var email = document.getElementById('register-email').value;
+            var password = document.getElementById('register-password').value;
+            var confirmPassword = document.getElementById('register-confirm-password').value;
+            var errorElement = document.getElementById('register-error');
+            
+            if (password !== confirmPassword) {
+                errorElement.textContent = 'Les mots de passe ne correspondent pas';
+                errorElement.style.display = 'block';
+                return;
+            }
+            
+            if (password.length < 6) {
+                errorElement.textContent = 'Le mot de passe doit contenir au moins 6 caractères';
+                errorElement.style.display = 'block';
+                return;
+            }
+            
+            fetch('/api/auth/register', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ name, email, password })
+            })
+            .then(function(res) { return res.json(); })
+            .then(function(data) {
+                if (data.error) {
+                    errorElement.textContent = data.error;
+                    errorElement.style.display = 'block';
+                } else {
+                    alert('Compte créé avec succès !');
+                    location.reload();
+                }
+            })
+            .catch(function(err) {
+                console.error(err);
+                errorElement.textContent = 'Erreur lors de l\'inscription';
+                errorElement.style.display = 'block';
+            });
+        });
+        
+        function switchToLogin() {
+            document.getElementById('register-modal').style.display = 'none';
+            document.getElementById('login-modal').style.display = 'block';
+        }
+        
+        function showProfile() {
+            userMenu.style.display = 'none';
+            alert('Fonctionnalité Profil (coming soon)');
+        }
+        
+        function doLogout() {
+            fetch('/api/auth/logout', { method: 'POST' })
+                .then(function() {
+                    alert('Déconnexion réussie !');
+                    location.reload();
+                });
+        }
+        
+        // Check auth on load
+        fetch('/api/auth/me')
+            .then(function(res) { return res.json(); })
+            .then(function(data) {
+                if (data.user) {
+                    currentUser = data.user;
+                    
+                    // Update auth button
+                    authButton.innerHTML = '<div class="user-avatar">' + data.user.name.charAt(0).toUpperCase() + '</div>';
+                    
+                    console.log('User is logged in:', data.user);
+                } else {
+                    console.log('User is NOT logged in');
+                }
+            })
+            .catch(function(err) {
+                console.error('Auth check error:', err);
+            });
+        
+        console.log('=== SCRIPT READY ===');
+    </script>
+</body>
+</html>

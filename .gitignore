@@ -1,0 +1,46 @@
+# Next.js
+.DS_Store
+*.pnp
+.env*.local
+
+# Testing
+coverage
+.nyc_output
+
+# Misc
+.vscode
+.idea
+*.swp
+*.swo
+*~
+
+# Production
+build
+.next
+out
+
+# Dependencies
+node_modules
+
+# Database
+*.db
+*.sqlite
+custom.db
+node_modules/.prisma/
+
+# Vercel
+.vercel
+
+# TypeScript
+*.tsbuildinfo
+next-env.d.ts
+
+# Logs
+logs
+*.log
+dev.log
+
+# Temporary files
+*.tmp
+*.temp
+.cache

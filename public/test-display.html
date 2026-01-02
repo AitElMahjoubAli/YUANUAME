@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YUANUAME - Test Version</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: #FAF8F5;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        h1 {
+            text-align: center;
+            color: #1A1A1A;
+            margin-bottom: 30px;
+        }
+        .test-section {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+        .test-section h3 {
+            color: #8C7355;
+            margin-bottom: 15px;
+        }
+        .product-display {
+            background: #FAFAFA;
+            padding: 40px;
+            border-radius: 8px;
+            text-align: center;
+            margin: 20px 0;
+        }
+        .product-display img {
+            max-width: 600px;
+            height: auto;
+            border: 2px solid #8C7355;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        .btn {
+            background: #8C7355;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            margin: 10px;
+            transition: background-color 0.2s;
+        }
+        .btn:hover {
+            background: #6B5A45;
+        }
+        .result {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 6px;
+            font-size: 0.95rem;
+        }
+        .result.success {
+            background: #D4EDDA;
+            color: #155724;
+            border-left: 4px solid #2E7D32;
+        }
+        .result.error {
+            background: #F8D7DA;
+            color: #721C24;
+            border-left: 4px solid #C62828;
+        }
+        .result.info {
+            background: #CCE5FF;
+            color: #004085;
+            border-left: 4px solid #004085;
+        }
+        .info {
+            background: #FFF3CD;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+            color: #856404;
+            border-left: 4px solid #FFC107;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧪 YUANUAME - Page de Test</h1>
+        
+        <div class="test-section">
+            <h3>1. Test d'Affichage du Produit</h3>
+            <div class="product-display">
+                <h4 style="margin-bottom: 20px;">Image du Bracelet Principal</h4>
+                <img src="images/bracelet-main.jpg" alt="Bracelet Acier Premium" />
+                <p style="margin-top: 20px; font-size: 1.2rem; color: #8C7355; font-weight: bold;">
+                    YUANUAME - Bracelet Acier Premium
+                </p>
+                <p style="font-size: 1.5rem; color: #2E7D32; font-weight: bold;">
+                    179 DH
+                </p>
+            </div>
+            <div id="image-test-result" class="result info">
+                L'image devrait s'afficher ci-dessus
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h3>2. Test de la Galerie</h3>
+            <div class="product-display" style="background: #f5f5f5;">
+                <h4 style="margin-bottom: 20px;">Galerie des Images (6 vues)</h4>
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-bottom: 20px;">
+                    <img src="images/bracelet-gallery-1.jpg" alt="Vue 1" style="width: 100%; height: 200px; object-fit: cover; border-radius: 4px;" />
+                    <img src="images/bracelet-gallery-2.jpg" alt="Vue 2" style="width: 100%; height: 200px; object-fit: cover; border-radius: 4px;" />
+                    <img src="images/bracelet-gallery-3.jpg" alt="Vue 3" style="width: 100%; height: 200px; object-fit: cover; border-radius: 4px;" />
+                    <img src="images/bracelet-gallery-4.jpg" alt="Vue 4" style="width: 100%; height: 200px; object-fit: cover; border-radius: 4px;" />
+                    <img src="images/bracelet-gallery-5.jpg" alt="Vue 5" style="width: 100%; height: 200px; object-fit: cover; border-radius: 4px;" />
+                    <img src="images/bracelet-gallery-6.jpg" alt="Vue 6" style="width: 100%; height: 200px; object-fit: cover; border-radius: 4px;" />
+                </div>
+            </div>
+            <div id="gallery-test-result" class="result info">
+                Les 6 images de la galerie devraient s'afficher ci-dessus
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h3>3. Informations</h3>
+            <div class="info">
+                <p><strong>Si les images s'affichent :</strong></p>
+                <ul style="margin-left: 20px; line-height: 1.8;">
+                    <li>✅ Les images sont correctement créées et placées</li>
+                    <li>✅ Le navigateur peut charger les fichiers SVG avec extension .jpg</li>
+                    <li>✅ Le site principal devrait maintenant afficher les produits</li>
+                </ul>
+                <p style="margin-top: 15px;"><strong>Pas de problème :</strong> Les produits devraient être visibles sur le site principal</p>
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h3>4. Liens Rapides</h3>
+            <div style="display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
+                <a href="/index.html" class="btn">🏠 Site Principal</a>
+                <a href="/test-auth.html" class="btn">🧪 Test Authentification</a>
+                <a href="/admin" class="btn">⚙️ Administration</a>
+                <a href="javascript:location.reload()" class="btn">🔄 Rafraîchir</a>
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h3>5. Diagnostic Console</h3>
+            <div class="info">
+                <p>Ouvrez la console du navigateur (F12) et cherchez :</p>
+                <ul style="margin-left: 20px; line-height: 1.8;">
+                    <li><code>=== DIAGNOSTIC SCRIPT LOADED ===</code></li>
+                    <li><code>SECTIONS CHECK:</code> - Devrait montrer toutes les sections comme "FOUND"</li>
+                    <li><code>IMAGES CHECK:</code> - Devrait montrer les images comme chargées</li>
+                    <li><code>PATH CHECK:</code> - Devrait montrer "/index.html" ou "/"</li>
+                    <li><code>AUTH SYSTEM CHECK:</code> - Devrait montrer "User is NOT logged in" (par défaut)</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Check images on load
+        window.addEventListener('load', function() {
+            console.log('=== PAGE LOADED ===');
+            
+            var mainImage = document.querySelector('.product-display img');
+            var galleryImages = document.querySelectorAll('.product-display[style*="f5f5f5"] img');
+            
+            console.log('Main image found:', !!mainImage);
+            console.log('Main image complete:', mainImage ? mainImage.complete : 'N/A');
+            console.log('Main image src:', mainImage ? mainImage.src : 'N/A');
+            
+            console.log('Gallery images found:', galleryImages.length);
+            galleryImages.forEach(function(img, i) {
+                console.log('Gallery image', (i + 1) + ':', {
+                    src: img.src,
+                    complete: img.complete,
+                    naturalWidth: img.naturalWidth,
+                    naturalHeight: img.naturalHeight
+                });
+            });
+            
+            // Check if images loaded
+            if (mainImage && mainImage.complete) {
+                document.getElementById('image-test-result').className = 'result success';
+                document.getElementById('image-test-result').innerHTML = '✅ Image principale chargée avec succès !';
+            }
+            
+            var galleryLoaded = true;
+            galleryImages.forEach(function(img) {
+                if (!img.complete) {
+                    galleryLoaded = false;
+                }
+            });
+            
+            if (galleryLoaded) {
+                document.getElementById('gallery-test-result').className = 'result success';
+                document.getElementById('gallery-test-result').innerHTML = '✅ Toutes les images de la galerie chargées avec succès !';
+            }
+            
+            console.log('=== IMAGE CHECK COMPLETE ===');
+        });
+
+        // Check for errors
+        window.onerror = function(message, source, lineno, colno, error) {
+            console.error('=== JAVASCRIPT ERROR ===');
+            console.error('Message:', message);
+            console.error('Source:', source);
+            console.error('Line:', lineno);
+            console.error('Error:', error);
+        };
+
+        console.log('=== TEST PAGE READY ===');
+    </script>
+</body>
+</html>

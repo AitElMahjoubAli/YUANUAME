@@ -1,0 +1,97 @@
+/* ==================== HEADER FIXES ==================== */
+
+/* Fix logo size on scroll - prevent layout shift */
+header .logo {
+    width: auto !important;
+    min-width: 200px !important;
+    max-width: 300px !important;
+    height: auto !important;
+    line-height: 1.2 !important;
+    padding: 10px 0 !important;
+    display: inline-block !important;
+    transition: color var(--transition-fast) !important;
+}
+
+/* Fix: logo shouldn't change size on scroll */
+header.scrolled .logo {
+    width: auto !important;
+    min-width: 200px !important;
+    max-width: 300px !important;
+    height: auto !important;
+    line-height: 1.2 !important;
+    padding: 10px 0 !important;
+    /* Only change color, not size */
+}
+
+/* Fix user menu - should be hidden by default */
+.user-menu {
+    display: none !important;
+    position: absolute;
+    top: 100%;
+    right: 20px;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    min-width: 200px;
+    z-index: 10001;
+    padding: 10px 0;
+}
+
+.user-menu:not(.hidden) {
+    display: block !important;
+}
+
+/* Fix auth button - always visible */
+.auth-btn {
+    position: relative;
+    z-index: 1002 !important;
+}
+
+/* Fix product showcase visibility */
+#showcase {
+    display: block !important;
+    visibility: visible !important;
+    position: relative !important;
+}
+
+.showcase-product {
+    display: flex !important;
+    visibility: visible !important;
+}
+
+.showcase-image img {
+    display: block !important;
+    visibility: visible !important;
+}
+
+/* Fix gallery section visibility */
+.product-gallery-section {
+    display: block !important;
+    visibility: visible !important;
+}
+
+.gallery-item {
+    display: block !important;
+    visibility: visible !important;
+}
+
+.gallery-item img {
+    display: block !important;
+    visibility: visible !important;
+    width: 100% !important;
+    height: auto !important;
+}
+
+/* Fix: ensure sections are visible */
+section {
+    display: block !important;
+}
+
+/* Fix: ensure main content is visible */
+main {
+    display: block !important;
+}
+
+#main-content {
+    display: block !important;
+}
